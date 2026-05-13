@@ -12,7 +12,7 @@ st.set_page_config(page_title="Secret Admin Panel", page_icon="🔐", layout="ce
 ADMIN_EMAIL = "fatin.shikkha@gmail.com" 
 APP_PASSWORD = "keue dkyl zgtp krhc" # আপনার অ্যাপ পাসওয়ার্ডটি এখানে আছে
 
-def send_user_notification(user_email, user_name, status, amount, trx_id, reason= None):
+def send_user_notification(user_email, user_name, status, amount, trx_id, reason=None):
     try:
         msg = MIMEMultipart()
         msg['From'] = ADMIN_EMAIL
@@ -23,7 +23,7 @@ def send_user_notification(user_email, user_name, status, amount, trx_id, reason
             body = f"প্রিয় {user_name},\n\nআপনার ৳{amount} (TrxID: {trx_id}) পেমেন্টটি সফলভাবে অ্যাপ্রুভ করা হয়েছে এবং আপনার অ্যাকাউন্টে ক্রেডিট যুক্ত হয়েছে।\n\nধন্যবাদ,\nনজির.এআই টিম"
         else:
             msg['Subject'] = "❌ পেমেন্ট ডিক্লাইন (Decline) করা হয়েছে - নজির.এআই"
-            body = f"প্রিয় {user_name},\n\nদুঃখিত, আপনার ৳{amount} (TrxID: {trx_id}) পেমেন্ট রিকোয়েস্টটি ডিক্লাইন করা হয়েছে।\n\nকারণ: Invalid trx id\n\nআপনার যদি কোনো প্রশ্ন থাকে, দয়া করে আমাদের সাথে যোগাযোগ করুন।\n\nধন্যবাদ,\nনজির.এআই টিম"
+            body = f"প্রিয় {user_name},\n\nদুঃখিত, আপনার ৳{amount} (TrxID: {trx_id}) পেমেন্ট রিকোয়েস্টটি ডিক্লাইন করা হয়েছে।\n\nকারণ: {reason}\n\nআপনার যদি কোনো প্রশ্ন থাকে, দয়া করে আমাদের সাথে যোগাযোগ করুন।\n\nধন্যবাদ,\nনজির.এআই টিম"
         
         msg.attach(MIMEText(body, 'plain'))
         server = smtplib.SMTP('smtp.gmail.com', 587)
